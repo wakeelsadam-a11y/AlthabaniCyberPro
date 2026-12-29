@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الذبحاني PRO</title>
+<style>
+:root{--bg:#07111f;--panel:#101f34;--line:#1d4265;--blue:#16a8ff;--cyan:#54e1ff;--txt:#eaf6ff;--muted:#9bb3c9}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#12385a,var(--bg) 48%);font-family:Arial,sans-serif;color:var(--txt)}
+header{padding:24px 18px 18px;background:#081525dd;border-bottom:1px solid var(--line)}.brand{font-size:25px;font-weight:900;color:var(--cyan)}.sub{color:var(--muted);font-size:12px;margin-top:7px}
+main{padding:16px;max-width:900px;margin:auto}.status{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.tile,.tool,.box{background:linear-gradient(145deg,#122944,#0c1a2c);border:1px solid var(--line);border-radius:15px;padding:14px}.tile b{display:block;color:var(--cyan);font-size:12px;margin-bottom:8px}.tile span{font-size:13px}
+h2{font-size:17px;margin:23px 2px 12px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.tool{min-height:105px;text-align:right;color:var(--txt);cursor:pointer}.tool strong{display:block;font-size:15px;margin:7px 0}.tool small{color:var(--muted);line-height:1.5}.ico{font-size:23px}
+.box{margin-top:12px;display:none}.box.show{display:block}.box p{color:var(--muted);font-size:13px;line-height:1.7}input,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#071525;color:white;margin:7px 0;font-size:14px}button.action{background:var(--blue);border:0;color:#001426;font-weight:bold;padding:11px 16px;border-radius:10px;margin-top:6px}pre{white-space:pre-wrap;word-break:break-word;color:#a9f2d0;font-size:13px}.foot{text-align:center;color:#7892aa;font-size:11px;padding:25px 5px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,1fr)}}
+</style></head><body>
+<header><div class="brand">🛡️ الذبحاني PRO</div><div class="sub">CYBER SECURITY • ETHICAL TESTING LAB</div></header>
+<main>
+<div class="status">
+<div class="tile"><b>حالة الشبكة</b><span id="net">جارٍ الفحص...</span></div>
+<div class="tile"><b>الجهاز</b><span id="device">Android</span></div>
+<div class="tile"><b>النظام</b><span id="os">Android</span></div>
+</div>
+<h2>مختبر الأدوات</h2>
+<div class="grid">
+<button class="tool" onclick="openTool('site')"><span class="ico">🌐</span><strong>فحص الموقع</strong><small>تحليل HTTPS والترويسات الظاهرة عبر المتصفح</small></button>
+<button class="tool" onclick="openTool('password')"><span class="ico">🔐</span><strong>قوة كلمة المرور</strong><small>تقييم محلي دون إرسال كلمة المرور</small></button>
+<button class="tool" onclick="openTool('hash')"><span class="ico">🧬</span><strong>بصمة SHA-256</strong><small>حساب بصمة نص محلياً</small></button>
+<button class="tool" onclick="openTool('ip')"><span class="ico">📡</span><strong>معلومات عنوان IP</strong><small>فتح أداة معلومات عامة في المتصفح</small></button>
+<button class="tool" onclick="openTool('notes')"><span class="ico">📝</span><strong>سجل الفحوصات</strong><small>حفظ ملاحظاتك محلياً</small></button>
+<button class="tool" onclick="openTool('linux')"><span class="ico">⌨️</span><strong>بيئة Linux</strong><small>إرشادات ربط Termux والأدوات المتوافقة</small></button>
+</div>
+<section id="site" class="box"><h2>فحص إعدادات الموقع</h2><p>أدخل نطاقاً تملكه أو لديك تصريح بفحصه. هذا الفحص الأولي يتحقق من صيغة الرابط وHTTPS فقط؛ لا ينفذ اختبار اختراق.</p><input id="url" placeholder="https://example.com"><button class="action" onclick="checkSite()">تحليل الرابط</button><pre id="siteout"></pre></section>
+<section id="password" class="box"><h2>تقييم قوة كلمة المرور</h2><p>يتم التقييم داخل الجهاز ولا يتم إرسال النص إلى أي خادم.</p><input id="pw" type="password" placeholder="اكتب كلمة مرور تجريبية"><button class="action" onclick="scorePw()">تقييم القوة</button><pre id="pwout"></pre></section>
+<section id="hash" class="box"><h2>حساب SHA-256</h2><textarea id="hashin" rows="3" placeholder="أدخل نصاً لحساب بصمته"></textarea><button class="action" onclick="makeHash()">احسب البصمة</button><pre id="hashout"></pre></section>
+<section id="ip" class="box"><h2>معلومات IP عامة</h2><p>يمكنك فتح خدمة معلومات عامة في المتصفح. لا يتم إجراء مسح لأجهزة أخرى.</p><button class="action" onclick="window.open('https://ipinfo.io/','_blank')">فتح معلومات IP</button></section>
+<section id="notes" class="box"><h2>سجل الفحوصات</h2><textarea id="note" rows="4" placeholder="اكتب ملاحظات الفحص ونتائجه"></textarea><button class="action" onclick="saveNote()">حفظ محلي</button><pre id="noteout"></pre></section>
+<section id="linux" class="box"><h2>تكامل Termux</h2><p>يمكن استخدام Termux كبيئة Linux منفصلة لتشغيل أدوات تدقيق دفاعية متوافقة. هذا الإصدار لا ينفذ أوامر النظام تلقائياً ولا يثبت أدوات دون موافقتك.</p><p>ابدأ بتثبيت Termux من مصدره الرسمي، ثم استخدمه لتعلم أوامر Linux الأساسية. سنضيف تكاملاً آمناً ومدروساً في إصدار لاحق.</p><button class="action" onclick="window.open('https://termux.dev/','_blank')">موقع Termux الرسمي</button></section>
+<div class="foot">الإصدار 1.0 • للاستخدام التعليمي والاختبار المصرح به فقط</div>
+</main>
+<script>
+function openTool(id){document.querySelectorAll('.box').forEach(x=>x.classList.remove('show'));document.getElementById(id).classList.add('show');document.getElementById(id).scrollIntoView({behavior:'smooth'});}
+document.getElementById('net').textContent=window.AndroidBridge?AndroidBridge.networkStatus():(navigator.onLine?'متصل':'غير متصل');
+if(window.AndroidBridge){document.getElementById('device').textContent=AndroidBridge.deviceModel();document.getElementById('os').textContent=AndroidBridge.androidVersion();}
+function checkSite(){let v=document.getElementById('url').value.trim(),o=document.getElementById('siteout');try{let u=new URL(v);o.textContent='النطاق: '+u.hostname+'\nالبروتوكول: '+u.protocol+'\nHTTPS: '+(u.protocol==='https:'?'مستخدم':'غير مستخدم')+'\nملاحظة: هذا تحليل للرابط فقط وليس فحص ثغرات.';}catch(e){o.textContent='الرابط غير صالح. أدخل رابطاً كاملاً مثل https://example.com';}}
+function scorePw(){let p=document.getElementById('pw').value,s=0;if(p.length>=12)s++;if(/[a-z]/.test(p)&&/[A-Z]/.test(p))s++;if(/[0-9]/.test(p))s++;if(/[^A-Za-z0-9]/.test(p))s++;let labels=['ضعيفة جداً','ضعيفة','متوسطة','جيدة','قوية'];document.getElementById('pwout').textContent='النتيجة: '+labels[s]+'\nعدد الأحرف: '+p.length+'\nنصيحة: استخدم عبارة طويلة وفريدة ولا تعاود استخدامها.';}
+async function makeHash(){let t=document.getElementById('hashin').value;let b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));document.getElementById('hashout').textContent=Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('');}
+function saveNote(){let t=document.getElementById('note').value;localStorage.setItem('cyber_notes',t);document.getElementById('noteout').textContent='تم الحفظ على هذا الجهاز.\n'+t;}
+</script></body></html>
